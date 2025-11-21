@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>Block / Unblock Panel</title>
+</head>
+<body>
+    <h1>پنل بلاک / آنبلاک</h1>
+
+    <input id="postId" placeholder="Post ID">
+    <button onclick="block()">Block</button>
+    <button onclick="unblock()">Unblock</button>
+
+    <pre id="out"></pre>
+
+<script>
+async function send(action) {
+    const out = document.getElementById("out");
+    const postId = document.getElementById("postId").value;
+
+    const res = await fetch("/post", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ postId, action })
+    });
+
+    out.textContent = await res.text();
+}
+
+function block() { send("block"); }
+function unblock() { send("unblock"); }
+</script>
+</body>
+</html>
